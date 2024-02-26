@@ -6,10 +6,11 @@
     <style>
       body { margin: 0; padding-bottom: 3rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 
-      #form { background: rgba(0, 0, 0, 0.15); padding: 0.25rem; position: fixed; bottom: 0; left: 0; right: 0; display: flex; height: 3rem; box-sizing: border-box; backdrop-filter: blur(10px); }
-      #input { border: none; padding: 0 1rem; flex-grow: 1; border-radius: 2rem; margin: 0.25rem; }
+      #form { background: rgba(0, 0, 0, 0.15); padding: 0.25rem; position: fixed; bottom: 0; left: 0; right: 0; display: flex; height: 3rem; box-sizing: border-box; backdrop-filter: blur(10px); align-items: center; }
+      #name { border: none; padding: 0 1rem; flex-grow: 0.1; border-radius: 2rem; margin: 0.25rem; height: 1.8rem;}
+      #input { border: none; padding: 0 1rem; flex-grow: 1; border-radius: 2rem; margin: 0.25rem; height: 1.8rem;}
       #input:focus { outline: none; }
-      #form > button { background: #333; border: none; padding: 0 1rem; margin: 0.25rem; border-radius: 3px; outline: none; color: #fff; }
+      #form > button { background: #333; border: none; padding: 0 1rem; margin: 0.25rem; border-radius: 3px; outline: none; color: #fff; height: 1.8rem;}
 
       #messages { list-style-type: none; margin: 0; padding: 0; }
       #messages > li { padding: 0.5rem 1rem; }
@@ -19,6 +20,7 @@
   <body>
     <ul id="messages"></ul>
     <form id="form" action="">
+      <label>Name:</label><input id="name"/>
       <input id="input" autocomplete="off" /><button>Send</button>
     </form>
   </body>
@@ -30,18 +32,19 @@
     const form = document.getElementById('form');
     const input = document.getElementById('input');
     const messages = document.getElementById('messages');
+    const name = document.getElementById('name');
     
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (input.value){
-        socket.emit('message', input.value);
+      if (input.value && name.value){
+        socket.emit('message', {name: name.value, msg: input.value});
         input.value = '';
       }
     });
 
     socket.on('message', (msg) => {
       const item = document.createElement('li');
-      item.textContent = msg;
+      item.textContent = msg.name + ": " + msg.msg;
       messages.appendChild(item);
       window.scrollTo(0, document.body.scrollHeight);
     });

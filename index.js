@@ -12,14 +12,14 @@ app.get('/', (req, res) => {
   });  
 
 io.on('connection', (socket) => {
-    console.log('usuario logou');
-    socket.broadcast.emit('message', 'usuario logou');
+    //console.log('usuario logou');
+    //socket.broadcast.emit('alert', 'usuario logou');
     socket.on('disconnect', () => {
-        console.log('usuario desconectou');
-        socket.broadcast.emit('message', 'usuario desconectou');
+        //console.log('usuario desconectou');
+       // socket.broadcast.emit('alert', 'usuario desconectou');
     });
     socket.on('message', (msg)=>{
-        console.log('message: ' + msg);
+        //console.log('message: ' + msg.msg);
         io.emit('message', msg);
     });
 });
